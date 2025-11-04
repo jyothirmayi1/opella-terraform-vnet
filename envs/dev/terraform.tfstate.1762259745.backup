@@ -1,0 +1,167 @@
+{
+  "version": 4,
+  "terraform_version": "1.13.4",
+  "serial": 5,
+  "lineage": "2e70fee7-9cd0-0ccc-fe15-11fd3afc6f43",
+  "outputs": {},
+  "resources": [
+    {
+      "mode": "managed",
+      "type": "azurerm_resource_group",
+      "name": "rg",
+      "provider": "provider[\"registry.terraform.io/hashicorp/azurerm\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "id": "/subscriptions/08d70908-f1ce-495e-a8eb-bfa0ebdd28fb/resourceGroups/rg-dev-eastus",
+            "location": "eastus",
+            "managed_by": "",
+            "name": "rg-dev-eastus",
+            "tags": null,
+            "timeouts": null
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjo1NDAwMDAwMDAwMDAwLCJkZWxldGUiOjU0MDAwMDAwMDAwMDAsInJlYWQiOjMwMDAwMDAwMDAwMCwidXBkYXRlIjo1NDAwMDAwMDAwMDAwfX0="
+        }
+      ]
+    },
+    {
+      "module": "module.vnet",
+      "mode": "managed",
+      "type": "azurerm_subnet",
+      "name": "private",
+      "provider": "provider[\"registry.terraform.io/hashicorp/azurerm\"]",
+      "instances": [
+        {
+          "index_key": "app",
+          "schema_version": 0,
+          "attributes": {
+            "address_prefixes": [
+              "10.0.1.0/24"
+            ],
+            "default_outbound_access_enabled": true,
+            "delegation": [],
+            "id": "/subscriptions/08d70908-f1ce-495e-a8eb-bfa0ebdd28fb/resourceGroups/rg-dev-eastus/providers/Microsoft.Network/virtualNetworks/vnet-dev-eastus/subnets/app",
+            "ip_address_pool": [],
+            "name": "app",
+            "private_endpoint_network_policies": "Disabled",
+            "private_link_service_network_policies_enabled": true,
+            "resource_group_name": "rg-dev-eastus",
+            "service_endpoint_policy_ids": null,
+            "service_endpoints": null,
+            "sharing_scope": "",
+            "timeouts": null,
+            "virtual_network_name": "vnet-dev-eastus"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "name": "app",
+            "resource_group_name": "rg-dev-eastus",
+            "subscription_id": "08d70908-f1ce-495e-a8eb-bfa0ebdd28fb",
+            "virtual_network_name": "vnet-dev-eastus"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjoxODAwMDAwMDAwMDAwLCJkZWxldGUiOjE4MDAwMDAwMDAwMDAsInJlYWQiOjMwMDAwMDAwMDAwMCwidXBkYXRlIjoxODAwMDAwMDAwMDAwfX0=",
+          "dependencies": [
+            "azurerm_resource_group.rg",
+            "module.vnet.azurerm_virtual_network.this"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "module.vnet",
+      "mode": "managed",
+      "type": "azurerm_subnet",
+      "name": "public",
+      "provider": "provider[\"registry.terraform.io/hashicorp/azurerm\"]",
+      "instances": [
+        {
+          "index_key": "web",
+          "schema_version": 0,
+          "attributes": {
+            "address_prefixes": [
+              "10.0.2.0/24"
+            ],
+            "default_outbound_access_enabled": true,
+            "delegation": [],
+            "id": "/subscriptions/08d70908-f1ce-495e-a8eb-bfa0ebdd28fb/resourceGroups/rg-dev-eastus/providers/Microsoft.Network/virtualNetworks/vnet-dev-eastus/subnets/web",
+            "ip_address_pool": [],
+            "name": "web",
+            "private_endpoint_network_policies": "Disabled",
+            "private_link_service_network_policies_enabled": true,
+            "resource_group_name": "rg-dev-eastus",
+            "service_endpoint_policy_ids": null,
+            "service_endpoints": null,
+            "sharing_scope": "",
+            "timeouts": null,
+            "virtual_network_name": "vnet-dev-eastus"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "name": "web",
+            "resource_group_name": "rg-dev-eastus",
+            "subscription_id": "08d70908-f1ce-495e-a8eb-bfa0ebdd28fb",
+            "virtual_network_name": "vnet-dev-eastus"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjoxODAwMDAwMDAwMDAwLCJkZWxldGUiOjE4MDAwMDAwMDAwMDAsInJlYWQiOjMwMDAwMDAwMDAwMCwidXBkYXRlIjoxODAwMDAwMDAwMDAwfX0=",
+          "dependencies": [
+            "azurerm_resource_group.rg",
+            "module.vnet.azurerm_virtual_network.this"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "module.vnet",
+      "mode": "managed",
+      "type": "azurerm_virtual_network",
+      "name": "this",
+      "provider": "provider[\"registry.terraform.io/hashicorp/azurerm\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "address_space": [
+              "10.0.0.0/16"
+            ],
+            "bgp_community": "",
+            "ddos_protection_plan": [],
+            "dns_servers": [],
+            "edge_zone": "",
+            "encryption": [],
+            "flow_timeout_in_minutes": 0,
+            "guid": "662582da-4588-44a4-8f9f-53657ec2abbf",
+            "id": "/subscriptions/08d70908-f1ce-495e-a8eb-bfa0ebdd28fb/resourceGroups/rg-dev-eastus/providers/Microsoft.Network/virtualNetworks/vnet-dev-eastus",
+            "ip_address_pool": [],
+            "location": "eastus",
+            "name": "vnet-dev-eastus",
+            "private_endpoint_vnet_policies": "Disabled",
+            "resource_group_name": "rg-dev-eastus",
+            "subnet": [],
+            "tags": {
+              "env": "dev",
+              "owner": "jyothi"
+            },
+            "timeouts": null
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "name": "vnet-dev-eastus",
+            "resource_group_name": "rg-dev-eastus",
+            "subscription_id": "08d70908-f1ce-495e-a8eb-bfa0ebdd28fb"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjoxODAwMDAwMDAwMDAwLCJkZWxldGUiOjE4MDAwMDAwMDAwMDAsInJlYWQiOjMwMDAwMDAwMDAwMCwidXBkYXRlIjoxODAwMDAwMDAwMDAwfX0=",
+          "dependencies": [
+            "azurerm_resource_group.rg"
+          ]
+        }
+      ]
+    }
+  ],
+  "check_results": null
+}
